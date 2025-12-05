@@ -1,0 +1,25 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LoginLogOutLayout.cshtml";
+}
+
+@section scripts{
+    <script type="text/javascript" language="javascript" src="@Url.Content("~/Scripts/App/Login/login.js")"></script>
+}
+
+<h2>Login</h2>
+
+<div class="container">
+    <div class="form-group">
+        <label>Email:</label>
+        <input type="text" id="txtEmail" maxlength="50" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Password:</label>
+        <input type="password" id="txtPassword" maxlength="50" class="form-control" />
+    </div>
+    <br />
+    <button id="btnSignIn" class="btn btn-primary">
+        Sign In
+    </button>
+</div>

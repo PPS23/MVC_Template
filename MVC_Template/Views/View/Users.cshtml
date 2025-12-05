@@ -1,0 +1,105 @@
+﻿
+@{
+    ViewBag.Title = "Users";
+}
+
+
+@section scripts{
+    <script type="text/javascript" language="javascript" src="@Url.Content("~/Scripts/App/Users/users.js")"></script>
+}
+
+<h2>Users</h2>
+
+
+<div class="container">
+    <div class="row g-3 align-items-end">
+        <div class="col-auto">
+            <label for="txtSearchFilter" class="col-form-label">Search</label>
+        </div>
+        <div class="col-auto">
+            <input type="text" id="txtSearchFilter" class="form-control" aria-describedby="Filter">
+        </div>
+        <div class="col-auto">
+            <button id="btnSearch" class="btn btn-info">Search</button>
+            <button id="btnAddUser" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addNewUserModal">Add</button>
+            <button id="btnGenerateReport" class="btn btn-primary">Print</button>
+        </div>
+    </div>
+
+
+    <table class="table  table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Is Active</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody id="tblUsers">
+        </tbody>
+    </table>
+    <div class="row">
+        <label>Page Size:</label>
+        <div class="col-md-1">
+            <select class="form-select" id="selPageSize">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="30">30</option>
+                <option value="40">40</option>
+                <option value="50">50</option>
+            </select>
+        </div>
+    </div>
+    <nav>
+        <ul class="pagination" id="paginationNumberPanel">
+        </ul>
+    </nav>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="addNewUserModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Add New User</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <div>
+                    <div class="mb-3">
+                        <label for="txtName" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="txtName" maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtLastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="txtLastName" maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="txtEmail" maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="txtPassword" maxlength="50">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtRepeatPassword" class="form-label">Repeat Password</label>
+                        <input type="password" class="form-control" id="txtRepeatPassword" maxlength="50">
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" id="btnSaveUserChanges">Save changes</button>
+                <button type="button" class="btn btn-success" id="btnUpdateUserChanges">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
